@@ -1,0 +1,27 @@
+{
+  "cart_reserve_start": {
+    "prefix": "cart_reserve_start",
+    "body": "cart_reserve_start()",
+    "description": "Cart Reserve \u00b7 Reserve a fixed cart quantity, release unneeded units and commit the exact remainder."
+  },
+  "cart_reserve_step": {
+    "prefix": "cart_reserve_step",
+    "body": "cart_reserve_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Cart Reserve \u00b7 Reserve a fixed cart quantity, release unneeded units and commit the exact remainder."
+  },
+  "cart_reserve_command": {
+    "prefix": "cart_reserve_command",
+    "body": "cart_reserve_command(${1:snapshot})",
+    "description": "Cart Reserve \u00b7 Reserve a fixed cart quantity, release unneeded units and commit the exact remainder."
+  },
+  "cart_reserve_replay": {
+    "prefix": "cart_reserve_replay",
+    "body": "cart_reserve_replay(${1:events}, ${2:values})",
+    "description": "Cart Reserve \u00b7 Reserve a fixed cart quantity, release unneeded units and commit the exact remainder."
+  },
+  "Import cart_reserve": {
+    "prefix": "use_cart_reserve",
+    "body": "use vendor::cart_reserve::cart_reserve;",
+    "description": "Import the installed Cart Reserve module"
+  }
+}
