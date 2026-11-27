@@ -1,10 +1,12 @@
 # Cart Reserve
 
-![Package logo](vendor/cart_reserve/assets/logo.png)
+![Scarlet macaw](vendor/cart_reserve/assets/logo.png)
 
 Reserve a fixed cart quantity, release unneeded units and commit the exact remainder.
 
-Commerce and fulfillment · framework · 0.1.1
+Commerce and fulfillment · framework · 0.1.2
+
+Framework bird: Scarlet macaw.
 
 ## Drive the workflow
 
@@ -36,10 +38,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo cart_reserve@0.1.1
+nest demo cart_reserve@0.1.2
 blyxc native-run cart_reserve-demo/main.blyx
 ```
 
-Install with `nest add cart_reserve@0.1.1` and import `vendor::cart_reserve::cart_reserve`.
+Install with `nest add cart_reserve@0.1.2` and import `vendor::cart_reserve::cart_reserve`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

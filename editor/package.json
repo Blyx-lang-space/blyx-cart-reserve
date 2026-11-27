@@ -2,7 +2,7 @@
   "name": "blyx-cart-reserve",
   "displayName": "Cart Reserve for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Reserve a fixed cart quantity, release unneeded units and commit the exact remainder.",
   "license": "MIT",
   "engines": {
