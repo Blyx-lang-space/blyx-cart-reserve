@@ -1,0 +1,49 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use cart_reserve;
+
+pub fn cart_reserve_verify_install() -> i64 {
+    let mut state = cart_reserve_start();
+    state = cart_reserve_step(state, "reserve", 8.0);
+    if (cart_reserve_command(state)) != "hold_stock" { return 1; }
+    state = cart_reserve_step(state, "release", 3.0);
+    if (cart_reserve_command(state)) != "release_units" { return 2; }
+    state = cart_reserve_step(state, "checkout", 8.0);
+    if (cart_reserve_command(state)) != "reject" { return 3; }
+    state = cart_reserve_step(state, "checkout", 5.0);
+    if (cart_reserve_command(state)) != "commit_units" { return 4; }
+    if (len(cart_reserve_step([], "bad", 0.0))) != 0 { return 5; }
+    if (cart_reserve_command(cart_reserve_step(cart_reserve_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(cart_reserve_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "reserve");
+    events = args_push(events, "release");
+    events = args_push(events, "checkout");
+    if (cart_reserve_command(cart_reserve_replay(events, [8, 3, 5]))) != "commit_units" { return 8; }
+    let branch_0 = cart_reserve_step([0, 0, 0], "reserve", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && cart_reserve_command(branch_0) == "hold_stock") != true { return 9; }
+    let branch_1 = cart_reserve_step([1, 2, 0], "release", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && cart_reserve_command(branch_1) == "release_units") != true { return 10; }
+    let branch_2 = cart_reserve_step([1, 0, 0], "release", 0.0);
+    if (at(branch_2, 0) == 0.0 && at(branch_2, 1) == 0.0 && cart_reserve_command(branch_2) == "release_all") != true { return 11; }
+    let branch_3 = cart_reserve_step([1, 0, 0], "checkout", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && cart_reserve_command(branch_3) == "commit_units") != true { return 12; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn cart_reserve_check_name(code: i64) -> str {
+    if code == 1 { return "reserve 8.0: hold_stock"; }
+    if code == 2 { return "release 3.0: release_units"; }
+    if code == 3 { return "checkout 8.0: reject"; }
+    if code == 4 { return "checkout 5.0: commit_units"; }
+    if code == 5 { return "len(cart_reserve_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "cart_reserve_command(cart_reserve_step(cart_reserve_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(cart_reserve_replay(args_new(), [1]))"; }
+    if code == 8 { return "cart_reserve_command(cart_reserve_replay(events, [8, 3, 5]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && cart_reserve_command(branch_0) == \"hold_stock\""; }
+    if code == 10 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && cart_reserve_command(branch_1) == \"release_units\""; }
+    if code == 11 { return "at(branch_2, 0) == 0.0 && at(branch_2, 1) == 0.0 && cart_reserve_command(branch_2) == \"release_all\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && cart_reserve_command(branch_3) == \"commit_units\""; }
+    ""
+}
