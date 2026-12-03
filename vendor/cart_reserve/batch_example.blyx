@@ -1,0 +1,13 @@
+use std::cli;
+use cart_reserve;
+use batch;
+
+fn main() {
+    let first = cart_reserve_replay_chunk(cart_reserve_start(), args_push(args_push(args_new(), "reserve"), "unrecognized"), [8.0, 0]);
+    let checkpoint = cart_reserve_resume(first);
+    let tail = cart_reserve_replay_chunk(checkpoint, args_push(args_push(args_new(), "release"), "checkout"), [3.0, 5.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(cart_reserve_command(checkpoint));
+    println!(cart_reserve_command(cart_reserve_resume(tail)));
+}
