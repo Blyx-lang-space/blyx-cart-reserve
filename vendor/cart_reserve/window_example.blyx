@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use cart_reserve;
+
+fn main() {
+    let initial = cart_reserve_cursor();
+    let first = cart_reserve_replay_window(initial, 0, args_push(args_new(), "reserve"), [8.0]);
+    let remaining = args_push(args_push(args_push(args_new(), "reserve"), "release"), "checkout");
+    let values = [8.0, 3.0, 5.0];
+    let finished = cart_reserve_replay_window(first, 0, remaining, values);
+    let repeated = cart_reserve_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(cart_reserve_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
